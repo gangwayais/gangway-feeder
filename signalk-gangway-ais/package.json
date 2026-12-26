@@ -1,0 +1,43 @@
+{
+  "name": "signalk-gangway-ais",
+  "version": "1.0.0",
+  "description": "Gangway AIS feeder: shares the AIS sentences your boat receives with Gangway AIS, using your station key.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "signalk-node-server-plugin",
+    "signalk-category-ais",
+    "signalk-category-nmea-0183",
+    "signalk-category-cloud",
+    "signalk",
+    "ais",
+    "nmea0183",
+    "gangway-ais"
+  ],
+  "signalk": {
+    "displayName": "Gangway AIS feeder"
+  },
+  "author": "Gangway AIS",
+  "license": "MIT",
+  "homepage": "https://gangwayais.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gangwayais/gangway-feeder.git",
+    "directory": "signalk-gangway-ais"
+  },
+  "bugs": {
+    "url": "https://github.com/gangwayais/gangway-feeder/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

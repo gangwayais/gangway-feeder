@@ -1,0 +1,46 @@
+# Gangway AIS feeder with Docker Compose.
+#
+#   1. Put your station key in a file named .env next to this file:
+#        GANGWAY_KEY=gw...
+#      (get yours on https://gangwayais.com/stations/feed-us/)
+#   2. docker compose up -d --build
+#   3. Point your receiver at UDP port 10110 (see the README).
+#
+# Without a key, Compose stops with a message and nothing is sent.
+
+services:
+  gangway-feeder:
+    build: .
+    image: gangway-feeder:local
+    container_name: gangway-feeder
+    restart: unless-stopped
+    environment:
+      GANGWAY_KEY: ${GANGWAY_KEY:?Set GANGWAY_KEY in .env. Get your station key on https://gangwayais.com/stations/feed-us/}
+      # Read from a TCP server instead of (or as well as) UDP, for example AIS-catcher's:
+      # GANGWAY_TCP: aiscatcher:10110
+      # Also send your own vessel (VDO). Off by default:
+      # GANGWAY_SEND_OWN: "true"
+    ports:
+      # For a receiver running on this computer outside Docker: AIS-catcher -u localhost 10110
+      - "10110:10110/udp"
+    # For a serial receiver such as a dAISy, uncomment and set GANGWAY_SERIAL: /dev/ttyACM0
+    # devices:
+    #   - /dev/ttyACM0:/dev/ttyACM0
+    networks:
+      - ais
+
+  # Optional: AIS-catcher in Docker, sending straight to the feeder over the "ais" network.
+  # Start it with:  docker compose --profile aiscatcher up -d
+  # Check the AIS-catcher documentation for the current image and receiver options.
+  aiscatcher:
+    profiles: ["aiscatcher"]
+    image: ghcr.io/jvde-github/ais-catcher:edge
+    restart: unless-stopped
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    command: ["-u", "gangway-feeder", "10110"]
+    networks:
+      - ais
+
+networks:
+  ais:
