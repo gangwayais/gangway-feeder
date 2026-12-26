@@ -11,6 +11,8 @@ Open the feed page on **https://gangwayais.com/stations/feed-us/**, accept the S
 
 The key is required. Without a valid key the feeder sends nothing and stops with a message. Your station also gets its own station page on Gangway AIS.
 
+Your private station page also gives you your own station's data of the last 30 days, raw or decoded, under **Your data**, free for any use, commercial use included. To read it from your own code, press **Make my key** under **Your station API key** on that page, confirm with the code we email you and send the key to `https://gangwayais.com/api/own/v1/raw?from=YYYY-MM-DD&to=YYYY-MM-DD` as `Authorization: Bearer YOUR_KEY`.
+
 ## 2. Install
 
 ### Raspberry Pi or any Linux computer with systemd
