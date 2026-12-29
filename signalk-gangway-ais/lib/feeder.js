@@ -22,7 +22,7 @@ const AUTH_PAUSE_MS = 5 * 60 * 1000
 const MAX_REDIRECTS = 3
 const REQUEST_TIMEOUT_MS = 20 * 1000
 
-const FEED_US = 'gangwayais.com/stations/feed-us/'
+const FEED_US = 'gangwayais.com/ais/feed/'
 const MSG_NEED_KEY = `Enter your station key to start. Get it on ${FEED_US}`
 const MSG_BAD_KEY = `Gangway AIS did not recognise this key. Check it on ${FEED_US}`
 

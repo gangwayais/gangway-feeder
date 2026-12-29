@@ -11,7 +11,7 @@ FROM python:3.13-alpine
 LABEL org.opencontainers.image.title="Gangway AIS feeder" \
       org.opencontainers.image.description="Sends the AIS sentences your receiver hears to Gangway AIS, under your station key." \
       org.opencontainers.image.source="https://github.com/gangwayais/gangway-feeder" \
-      org.opencontainers.image.url="https://gangwayais.com/stations/feed-us/" \
+      org.opencontainers.image.url="https://gangwayais.com/ais/feed/" \
       org.opencontainers.image.documentation="https://github.com/gangwayais/gangway-feeder#readme" \
       org.opencontainers.image.vendor="Gangway AIS" \
       org.opencontainers.image.licenses="MIT"

@@ -3,7 +3,7 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/gangwayais/gangway-feeder/main/install.sh | sudo bash
 #
-# It asks for your station key (get yours on https://gangwayais.com/stations/feed-us/),
+# It asks for your station key (get yours on https://gangwayais.com/ais/feed/),
 # installs the feeder as a system service and starts it. Run it again at any time to
 # update the program; your settings are kept unless you give new ones.
 #
@@ -22,7 +22,7 @@
 
 set -eu
 
-FEED_US="https://gangwayais.com/stations/feed-us/"
+FEED_US="https://gangwayais.com/ais/feed/"
 SOURCE_URL="${GF_SOURCE_URL:-https://raw.githubusercontent.com/gangwayais/gangway-feeder/main}"
 
 # Every system path goes through GF_ROOT and every system command can be swapped,

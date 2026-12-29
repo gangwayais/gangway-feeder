@@ -86,7 +86,7 @@ class Install(unittest.TestCase):
         r = self.run_install()
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("No station key", r.stderr)
-        self.assertIn("https://gangwayais.com/stations/feed-us/", r.stderr)
+        self.assertIn("https://gangwayais.com/ais/feed/", r.stderr)
         self.assertEqual(self.files(), [])
         self.assertNotIn("useradd", self.calls_text())
         self.assertNotIn("systemctl", self.calls_text())

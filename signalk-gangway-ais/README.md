@@ -6,7 +6,7 @@ If your Signal K server already receives AIS over NMEA 0183 (from an AIS receive
 
 ## Set up in three steps
 
-1. **Get your station key.** Go to [gangwayais.com/stations/feed-us/](https://gangwayais.com/stations/feed-us/), accept the Station Agreement and copy the key. It starts with `gw`.
+1. **Get your station key.** Go to [gangwayais.com/ais/feed/](https://gangwayais.com/ais/feed/), accept the Station Agreement and copy the key. It starts with `gw`.
 2. **Install the plugin.** From a terminal on the boat's computer:
 
    ```sh
@@ -25,7 +25,7 @@ The status line under the plugin then reads, for example, *Sending to Gangway AI
 
 | Setting | What it does |
 | --- | --- |
-| Station key | Your key from gangwayais.com/stations/feed-us/. Required. Without a valid key the plugin sends nothing. |
+| Station key | Your key from gangwayais.com/ais/feed/. Required. Without a valid key the plugin sends nothing. |
 | Send every (seconds) | How often a batch goes out. 10 to 120 seconds, 30 by default. |
 | Include my own vessel (AIVDO) | Off by default. When ticked, your own vessel's AIS position is sent too. |
 | Also forward sentences other plugins send out | Off by default. Also forwards AIS sentences that other plugins emit on `nmea0183out`. |
@@ -55,9 +55,9 @@ Batches are compressed and go over HTTPS to the Gangway AIS intake. If the conne
 
 ## Troubleshooting
 
-**"Enter your station key to start."** The key field is empty or the key is not in the right form. A key is `gw` followed by 32 characters (digits and the letters a to f). Copy it again from [gangwayais.com/stations/feed-us/](https://gangwayais.com/stations/feed-us/).
+**"Enter your station key to start."** The key field is empty or the key is not in the right form. A key is `gw` followed by 32 characters (digits and the letters a to f). Copy it again from [gangwayais.com/ais/feed/](https://gangwayais.com/ais/feed/).
 
-**"Gangway AIS did not recognise this key."** The key is in the right form but is not known to Gangway AIS. Check it on [gangwayais.com/stations/feed-us/](https://gangwayais.com/stations/feed-us/). The plugin waits five minutes before it tries again and keeps listening meanwhile.
+**"Gangway AIS did not recognise this key."** The key is in the right form but is not known to Gangway AIS. Check it on [gangwayais.com/ais/feed/](https://gangwayais.com/ais/feed/). The plugin waits five minutes before it tries again and keeps listening meanwhile.
 
 **"Nothing received yet from your NMEA 0183 connections."** Signal K is not passing AIS sentences on. Check in **Server > Data Connections** that your AIS receiver is connected as NMEA 0183 and in **Data Browser** that vessels appear. If AIS reaches you only over NMEA 2000, see the limits above.
 

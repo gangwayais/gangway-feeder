@@ -19,7 +19,7 @@ module.exports = function (app) {
         key: {
           type: 'string',
           title: 'Station key',
-          description: 'From gangwayais.com/stations/feed-us/ after you accept the Station Agreement. Keep it to yourself.',
+          description: 'From gangwayais.com/ais/feed/ after you accept the Station Agreement. Keep it to yourself.',
           default: ''
         },
         interval: {

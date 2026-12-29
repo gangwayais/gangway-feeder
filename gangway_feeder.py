@@ -8,7 +8,7 @@ Sends the AIS sentences your receiver hears to Gangway AIS, under your station k
            with the header "Authorization: Bearer <your station key>".
 
 A station key is required. Without one the feeder sends nothing and stops.
-Get yours on https://gangwayais.com/stations/feed-us/
+Get yours on https://gangwayais.com/ais/feed/
 
 Settings come from environment variables, or from /etc/gangway-feeder.conf
 (KEY=VALUE lines). Environment variables win over the file.
@@ -52,7 +52,7 @@ from collections import deque
 from urllib.parse import urljoin, urlsplit
 
 VERSION = "1.0.0"
-FEED_US = "https://gangwayais.com/stations/feed-us/"
+FEED_US = "https://gangwayais.com/ais/feed/"
 DEFAULT_HOST = "ais.gangway.app"
 DEFAULT_CONFIG = "/etc/gangway-feeder.conf"
 DEFAULT_HEALTH = "/tmp/gangway-feeder.ok"

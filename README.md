@@ -7,7 +7,7 @@ It works with AIS-catcher, rtl_ais, a dAISy and any receiver or server that give
 
 ## 1. Get your free station key
 
-Open the feed page on **https://gangwayais.com/stations/feed-us/**, accept the Station Agreement and copy your station key. It starts with `gw`.
+Open the feed page on **https://gangwayais.com/ais/feed/**, accept the Station Agreement and copy your station key. It starts with `gw`.
 
 The key is required. Without a valid key the feeder sends nothing and stops with a message. Your station also gets its own station page on Gangway AIS.
 
@@ -142,7 +142,7 @@ It listens for 20 seconds and counts the AIS sentences that arrive.
 
 | You see | What to do |
 |---|---|
-| `No station key` | Get your key on https://gangwayais.com/stations/feed-us/ and set `GANGWAY_KEY` (or run the install script again). |
+| `No station key` | Get your key on https://gangwayais.com/ais/feed/ and set `GANGWAY_KEY` (or run the install script again). |
 | `not a valid key` | A key is `gw` followed by 32 characters 0-9 and a-f. Copy it again from the feed page. |
 | `did not accept the station key` | The key is not known. Check it on the feed page. The feeder keeps running and tries again every 5 minutes. |
 | `no AIS sentences received` | Your receiver is not sending to the feeder. Check the line from step 3 and run `--check`. |

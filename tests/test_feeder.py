@@ -77,7 +77,7 @@ class NoKey(ProcTest):
         self.assertEqual(st["refused"], 0)
 
     def test_no_key_sends_nothing(self):
-        self.check_refused(None, "No station key. Get yours on https://gangwayais.com/stations/feed-us/ and set GANGWAY_KEY.")
+        self.check_refused(None, "No station key. Get yours on https://gangwayais.com/ais/feed/ and set GANGWAY_KEY.")
 
     def test_empty_and_whitespace_key(self):
         self.check_refused("   ", "No station key.")
@@ -161,7 +161,7 @@ class WrongKey(ProcTest):
         self.assertIsNone(p.poll(), "feeder stopped after a refused key")
         log = self.log_of(p)
         self.assertIn("did not accept the station key gw\u2026cdef", log)
-        self.assertIn("https://gangwayais.com/stations/feed-us/", log)
+        self.assertIn("https://gangwayais.com/ais/feed/", log)
         self.assertEqual(self.stats()["http_batches"], 0)
 
 
@@ -243,7 +243,7 @@ class Check(ProcTest):
 
     def test_check_without_key_sends_nothing(self):
         out = self.run_check(None)
-        self.assertIn("Next: get your station key on https://gangwayais.com/stations/feed-us/", out)
+        self.assertIn("Next: get your station key on https://gangwayais.com/ais/feed/", out)
 
     def test_check_nothing_heard(self):
         env = self.feeder_env(GANGWAY_KEY=KEY)

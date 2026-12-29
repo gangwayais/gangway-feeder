@@ -2,7 +2,7 @@
 #
 #   1. Put your station key in a file named .env next to this file:
 #        GANGWAY_KEY=gw...
-#      (get yours on https://gangwayais.com/stations/feed-us/)
+#      (get yours on https://gangwayais.com/ais/feed/)
 #   2. docker compose up -d --build
 #   3. Point your receiver at UDP port 10110 (see the README).
 #
@@ -15,7 +15,7 @@ services:
     container_name: gangway-feeder
     restart: unless-stopped
     environment:
-      GANGWAY_KEY: ${GANGWAY_KEY:?Set GANGWAY_KEY in .env. Get your station key on https://gangwayais.com/stations/feed-us/}
+      GANGWAY_KEY: ${GANGWAY_KEY:?Set GANGWAY_KEY in .env. Get your station key on https://gangwayais.com/ais/feed/}
       # Read from a TCP server instead of (or as well as) UDP, for example AIS-catcher's:
       # GANGWAY_TCP: aiscatcher:10110
       # Also send your own vessel (VDO). Off by default:
